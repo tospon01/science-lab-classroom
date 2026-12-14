@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Prompt', 'Sarabun', system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  .font-body {
+    font-family: 'Sarabun', 'Prompt', system-ui, sans-serif;
+  }
+}
+
+/* Custom kid-friendly chunky range slider */
+input[type='range'].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+input[type='range'].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0284c7;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].lab-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0284c7;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].lab-slider::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].lab-slider-amber::-webkit-slider-thumb {
+  background: #d97706;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.4);
+}
+
+input[type='range'].lab-slider-amber::-moz-range-thumb {
+  background: #d97706;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.4);
+}
+
+input[type='range'].lab-slider-violet::-webkit-slider-thumb {
+  background: #7c3aed;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+input[type='range'].lab-slider-violet::-moz-range-thumb {
+  background: #7c3aed;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+/* Circuit electron flow animation */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.electron-flow {
+  stroke-dasharray: 8 12;
+  animation: dashFlow 0.9s linear infinite;
+}
+
+.electron-flow-fast {
+  stroke-dasharray: 8 12;
+  animation: dashFlow 0.45s linear infinite;
+}
+
+.electron-flow-slow {
+  stroke-dasharray: 8 12;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+/* Smooth GPU-composited fan motor spin */
+@keyframes fanSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fanSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes buzzerPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.buzzer-wave {
+  animation: buzzerPulse 0.75s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.buzzer-wave-delayed {
+  animation: buzzerPulse 0.75s ease-out 0.35s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Subtle lab grid background */
+.bg-lab-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Print styles for A4 Teacher Worksheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
